@@ -1,0 +1,18 @@
+{
+  "name": "node-relaunch",
+  "version": "0.0.1",
+  "description": "Cross-platform CLI wrapper with a reasonable process tree",
+  "homepage": "https://github.com/gXLg/node-relaunch#readme",
+  "bugs": {
+    "url": "https://github.com/gXLg/node-relaunch/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gXLg/node-relaunch.git"
+  },
+  "license": "MIT",
+  "author": "gXLg",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {}
+}
