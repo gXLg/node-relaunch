@@ -21,7 +21,7 @@ function launchTerminal(title, port, token) {
 }
 
 function launchExecutor() {
-  const [cmd, ...args] = [process.execPath, ...SELF_ARGS, "--executor", ...process.argv.slice(3)];
+  const [cmd, ...args] = [process.execPath, ...SELF_ARGS, "--executor", ...process.argv.slice(2)];
   console.log("$", escape([cmd, ...args]));
   return spawn(cmd, args, {
     "stdio": ["pipe", "pipe", "pipe"],
@@ -36,7 +36,7 @@ async function executorWrapper(executor) {
     "terminal": false
   });
   await input.question("");
-  await executor(input, ...process.argv.slice(2));
+  await executor(input, ...process.argv.slice(3));
   input.close();
 }
 
