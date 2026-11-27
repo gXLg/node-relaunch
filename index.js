@@ -36,7 +36,7 @@ async function executorWrapper(executor) {
     "terminal": false
   });
   await input.question("");
-  await executor(input, ...process.argv.slice(3));
+  await executor(input, ...process.argv.slice(2));
   input.close();
 }
 
