@@ -13,7 +13,13 @@ function launchTerminal(title, port, token) {
   const [cmd, ...args] = spawner([process.execPath, ...SELF_ARGS, "--terminal", `${port}:${token}`]);
   console.log("$", escape([cmd, ...args]));
   //return;
-  const terminal = spawn(cmd, args, { "detached": true, "stdio": "ignore" });
+  const terminal = spawn(
+    cmd, args,
+    {
+      "detached": true, "stdio": "ignore",
+      "env": { ...process.env, "PKG_EXECPATH": "" }
+    }
+  );
   terminal.unref();
   terminal.once("error", error => {
     console.error("Failed to launch terminal:", error);
